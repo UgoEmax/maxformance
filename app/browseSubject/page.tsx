@@ -8,6 +8,7 @@ import { BiTestTube } from "react-icons/bi";
 import { FaChartLine } from "react-icons/fa";
 
 interface SubjectCardProps {
+    slug: string;
     icon: React.ReactNode;
     subject: string;
     description?: string;
@@ -17,6 +18,7 @@ interface SubjectCardProps {
 
 const subjects: SubjectCardProps[] = [
     {
+        slug: "biology",
         icon: <FaDna />,
         subject: "Biology",
         description: "Cell structure, genetics, ecology and human anatomy past questions.",
@@ -24,6 +26,7 @@ const subjects: SubjectCardProps[] = [
         linkIcon: <FaArrowRightLong />,
     },
     {
+        slug: "mathematics",
         icon: <GiCalculator />,
         subject: "Mathematics",
         description: "Algebra, geometry, trigonometry and statistics with step-by-step solutions",
@@ -31,6 +34,7 @@ const subjects: SubjectCardProps[] = [
         linkIcon: <FaArrowRightLong />,
     },
     {
+        slug: "english",
         icon: <LuBookOpenText />,
         subject: "English Language",
         description: "Comprehension, lexis & structure, oral forms and essay writing practice.",
@@ -38,6 +42,7 @@ const subjects: SubjectCardProps[] = [
         linkIcon: <FaArrowRightLong />,
     },
     {
+        slug: "physics",
         icon: <GiLightningArc />,
         subject: "Physics",
         description: "Mechanics, waves, electricity and modern physics calculations.",
@@ -45,6 +50,7 @@ const subjects: SubjectCardProps[] = [
         linkIcon: <FaArrowRightLong />,
     },
     {
+        slug: "chemistry",
         icon: <BiTestTube />,
         subject: "Chemistry",
         description: "Organic chemistry, stoichiometry, periodic table and chemical reactions.",
@@ -52,6 +58,7 @@ const subjects: SubjectCardProps[] = [
         linkIcon: <FaArrowRightLong />,
     },
     {
+        slug: "economics",
         icon: <FaChartLine />,
         subject: "Economics",
         description: "Demand and supply, national income, banking and international trade.",
@@ -60,9 +67,9 @@ const subjects: SubjectCardProps[] = [
     }
 ]
 
-export default function SubjectSelection() {
+export default function Page() {
     return (
-        <div className="pt-20 p-4 bg-background text-foreground text-center">
+        <div className=" p-4 bg-background text-foreground text-center mt-40" id="subjects">
 
             <h2 className="font-black text-black/50 md:text-xl">Choose a Subject and Start Practicing</h2>
 
@@ -80,7 +87,7 @@ export default function SubjectSelection() {
                             <p className="text-black/70">{subject.description}</p>
 
 
-                            <Link href="/" className="flex gap-2 items-center w-[max-content] p-2 text-background text-xl font-bold rounded-2xl md:text-2xl bg-foreground hover:bg-background hover:text-black/70 transition ease-in-out duration-300">
+                            <Link href={`/subjects/${subject.slug}`} className="flex gap-2 items-center w-[max-content] p-2 text-background text-xl font-bold rounded-2xl md:text-2xl bg-foreground hover:bg-background hover:text-black/70 transition ease-in-out duration-300">
                                 <span>{subject.linkText}</span>
                                 <span> {subject.linkIcon}</span>
                             </Link>

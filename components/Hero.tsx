@@ -1,5 +1,4 @@
-import Image from "next/image"
-import Link from "next/link"
+import Link from "next/link";
 
 export default function Hero() {
   return (
@@ -19,7 +18,7 @@ export default function Hero() {
             Start Practicing Now
           </Link>
 
-          <Link href="/" className="px-2 py-3 hover:bg-black/70 lg:mt-6 w-auto rounded-lg bg-purple-500 text-white/80 hover:text-green-300 transition ease-in-out duration-300"> Browse Subject</Link>
+          <Link href="/browseSubject" className="px-2 py-3 hover:bg-black/70 lg:mt-6 w-auto rounded-lg bg-purple-500 text-white/80 hover:text-green-300 transition ease-in-out duration-300"> Browse Subject</Link>
         </div>
 
       </div>
