@@ -59,4 +59,18 @@ export const mockQuestions: Question[] = [
         explanation:
             "Green plants make their own food using sunlight during photosynthesis, making them producers.",
     },
+    {
+        id: 4,
+        subject: "mathematics",
+        topic: "Algebra",
+        question: "If 2x + 4 = 10, what is the value of x?",
+        options: {
+            A: "2",
+            B: "3",
+            C: "4",
+            D: "6",
+        },
+        correctAnswer: "B",
+        explanation: "Subtract 4 from both sides to get 2x = 6, then divide by 2 to get x = 3.",
+    },
 ];
