@@ -2,27 +2,44 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { mockQuestions, Question } from "@/app/data/mockQuestions";
+// import { mockQuestions, Question } from "@/app/data/mockQuestions";
 
 type OptionKey = "A" | "B" | "C" | "D";
 
-interface CbtQuizProps {
-    subjectSlug: string;
+// Shape of each question coming from MongoDB (notice id is now a string, not a number)
+export interface QuizQuestion {
+    id: string;
+    subject: string;
+    topic: string;
+    question: string;
+    options: {
+        A: string;
+        B: string;
+        C: string;
+        D: string;
+    };
+    correctAnswer: OptionKey;
+    explanation?: string;
 }
 
+// Props that page.tsx will hand down to CbtQuiz
+interface CbtQuizProps {
+    subjectSlug: string;
+    questions: QuizQuestion[];
+}
 
-export default function CbtQuiz({ subjectSlug }: CbtQuizProps) {
+export default function CbtQuiz({ subjectSlug, questions }: CbtQuizProps) {
     const normalizedSubject = subjectSlug.toLowerCase();
     const formattedTitle = subjectSlug.replace(/-/g, " ");
 
-    const filteredQuestions: Question[] = mockQuestions.filter(
-        (q) => q.subject.toLowerCase() === normalizedSubject
-    );
+    // const filteredQuestions: Question[] = mockQuestions.filter(
+    //     (q) => q.subject.toLowerCase() === normalizedSubject
+    // );
 
-    const questions = filteredQuestions;
+    // const questions = filteredQuestions;
 
     const [currentIndex, setCurrentIndex] = useState<number>(0);
-    const [answers, setAnswers] = useState<Record<number, OptionKey>>({});
+    const [answers, setAnswers] = useState<Record<string, OptionKey>>({});
     const [timeLeft, setTimeLeft] = useState<number>(300);
     const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
 
@@ -64,6 +81,7 @@ export default function CbtQuiz({ subjectSlug }: CbtQuizProps) {
         return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
     }
 
+    // If MongoDB returned 0 questions for this subject, show a friendly message instead of crashing
     if (questions.length === 0) {
         return (
             <main className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-6 text-center space-y-4">
